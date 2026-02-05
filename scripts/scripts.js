@@ -186,7 +186,7 @@ export const getLCPImages = (doc) => {
 
 export function setLibs(location) {
   const { hostname, search } = location;
-  if (!['.hlx.', '.aem.', '.stage.', 'local'].some((i) => hostname.includes(i))) return '/libs';
+  if (!['.hlx.', '.aem.', '.stage.', 'local', '.da.'].some((i) => hostname.includes(i))) return '/libs';
   const branch = new URLSearchParams(search).get('milolibs') || 'main';
   if (branch === 'local') return 'http://localhost:6456/libs';
   return branch.includes('--') ? `https://${branch}.aem.live/libs` : `https://${branch}--milo--adobecom.aem.live/libs`;
